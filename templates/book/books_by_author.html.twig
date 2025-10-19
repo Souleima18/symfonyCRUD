@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+{% block title %}Books by Author{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+  <h2>📖 Books by Author (DQL)</h2>
+  <ul>
+    {% for b in booksDQL %}
+      <li>{{ b.title }} - {{ b.publicationDate|date('Y-m-d') }}</li>
+    {% else %}
+      <li>No books found.</li>
+    {% endfor %}
+  </ul>
+
+  <hr>
+
+  <h2>📖 Books by Author (QueryBuilder)</h2>
+  <ul>
+    {% for b in booksQB %}
+      <li>{{ b.title }} - {{ b.publicationDate|date('Y-m-d') }}</li>
+    {% else %}
+      <li>No books found.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
